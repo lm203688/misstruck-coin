@@ -64,6 +64,24 @@ jobs:
             --audio-driver Dummy --script scripts/capture_shots.gd
           test "$(ls shots/*.png | wc -l)" -eq 14 || { echo "shots wrong count"; exit 1; }
 
+      - name: Capture 14 tall screens (360x780)
+        run: |
+          mkdir -p shots_tall
+          MSC_SHOT_DIR="$PWD/shots_tall" MSC_SHOT_TAG=tall \
+            xvfb-run -a -s "-screen 0 360x780x24" \
+            timeout 280 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 360x780 \
+            --audio-driver Dummy --script scripts/capture_shots.gd
+          test "$(ls shots_tall/*.png | wc -l)" -eq 14 || { echo "tall shots wrong count"; exit 1; }
+
+      - name: Capture 14 wide screens (480x640)
+        run: |
+          mkdir -p shots_wide
+          MSC_SHOT_DIR="$PWD/shots_wide" MSC_SHOT_TAG=wide \
+            xvfb-run -a -s "-screen 0 480x640x24" \
+            timeout 280 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 480x640 \
+            --audio-driver Dummy --script scripts/capture_shots.gd
+          test "$(ls shots_wide/*.png | wc -l)" -eq 14 || { echo "wide shots wrong count"; exit 1; }
+
       - name: Compose App Store frames, web shots and contact sheet
         run: |
           python3 tools/make_store_shots.py
