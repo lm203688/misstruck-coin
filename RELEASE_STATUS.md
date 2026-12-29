@@ -15,22 +15,21 @@ Last updated: 2026-12-29
 | Store frames | DONE | `store/iphone-01..08.png` 1320x2868; `store/ipad-01..06.png` 2064x2752 |
 | Web gallery | DONE | `web/shots/shot-01..08.jpg` |
 | Contact sheet | DONE | `docs/contact_sheet.png` |
-| Pages bundle | DONE (local) | `index.html`, `privacy.html`, `support.html`; `tools/check_pages.py` PASS |
-| CI workflow | DONE (written) | `.github/workflows/ci.yml` |
+| Pages bundle | DONE | `index.html`, `privacy.html`, `support.html`; `tools/check_pages.py` PASS |
+| CI workflow | DONE | `.github/workflows/ci.yml`; run `52457061876` success (rules 4,485 / UI 40 / three-resolution captures / frames / Pages validation) |
 | GDD | DONE | `docs/GDD.md` |
 | Metadata draft | DONE | `docs/APP_STORE_METADATA_DRAFT.md` |
-| GitHub repository | PENDING | Planned `lm203688/misstruck-coin` |
-| GitHub Pages | PENDING | Planned https://lm203688.github.io/misstruck-coin/ |
-| ASC bundle ID and app record | PENDING | Planned bundle `com.lixing.compileerrorsmisstruckcoin`, SKU `misstruckcoin-ios-001` |
-| Metadata, screenshots, price, privacy, availability | PENDING | Draft ready in `docs/APP_STORE_METADATA_DRAFT.md`; price $2.99, 4+, exclude mainland China |
-| Xcode 27 / iOS 27 archive upload | PENDING | Reuse CI archive pipeline |
-| Review recording and 2.1 notes | PENDING | Reuse review-lab driver |
-| Review submission | PENDING | App not yet submitted |
-| Post-release Windows backup | PENDING | `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\LanternDepths` format to be reused for `MisstruckCoin` after release |
+| GitHub repository | DONE | `lm203688/misstruck-coin` (public, main) |
+| GitHub Pages | DONE | https://lm203688.github.io/misstruck-coin/ , `/privacy.html`, `/support.html` all HTTP 200 |
+| ASC bundle ID and app record | DONE | bundle `com.lixing.compileerrorsmisstruckcoin` (`8HK63M776D`); App `6853474891`; version 1.0 `8e58fdbb-291f-4b3e-87d3-89aa25cba5c0` |
+| Metadata, screenshots, price, privacy, availability | DONE | description 2,319 / keywords 83 / promotionalText 164 / subtitle `Find the False Strike`; support and marketing URLs live; copyright `2026 Xing Li`; GAMES / GAMES_PUZZLE / GAMES_BOARD; 4+; 8 iPhone + 6 iPad screenshots all COMPLETE; $2.99 price schedule; App Privacy published (Data Not Collected); availability 174 territories, mainland China off |
+| Xcode 27 / iOS 27 archive upload | IN PROGRESS | workflow `followdeck-ios/.github/workflows/misstruckcoin-ios-archive.yml`; run `52457593132` queued on `xcode-27` |
+| Review recording and 2.1 notes | DONE | `misstruck-coin-1.0-review-recording.mp4` (720x1280, 87.55 s, 3,291,103 B, md5 `6133c10e51e063021c7aa8c40548dd53`); ASC attachment `a084b5ec-f4f3-4d68-8030-060442c3482c` COMPLETE; notes 1,875 -> 2,968 chars |
+| Review submission | PENDING | App not yet submitted; waiting for build 1 VALID and binding |
+| Post-release Windows backup | PENDING | `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\MisstruckCoin` after release |
 
 ## Next actions
 
-1. Create `lm203688/misstruck-coin`, push `app/`, enable GitHub Pages from `main` root, wait for `misstruckcoin-ci` green and Pages 200 on all three pages.
-2. Register bundle ID and ASC app record; fill metadata, 8 iPhone + 6 iPad screenshots, price, privacy label, 4+ rating, availability excluding mainland China.
-3. Archive with Xcode 27 / iOS 27 SDK, upload build 1, attach to version 1.0.
-4. Record review demo, attach to review detail, add Guideline 2.1 notes, submit for review.
+1. Wait for archive run `52457593132` to upload build 1; poll `GET /v1/builds?filter[app]=6853474891` until VALID and bind it to version 1.0.
+2. Submit version 1.0 via reviewSubmissions and confirm `WAITING_FOR_REVIEW`.
+3. After `READY_FOR_SALE`, run the Windows local backup to `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\MisstruckCoin` and write the retrospective.
