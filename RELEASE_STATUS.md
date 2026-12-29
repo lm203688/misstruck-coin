@@ -23,13 +23,12 @@ Last updated: 2026-12-29
 | GitHub Pages | DONE | https://lm203688.github.io/misstruck-coin/ , `/privacy.html`, `/support.html` all HTTP 200 |
 | ASC bundle ID and app record | DONE | bundle `com.lixing.compileerrorsmisstruckcoin` (`8HK63M776D`); App `6853474891`; version 1.0 `8e58fdbb-291f-4b3e-87d3-89aa25cba5c0` |
 | Metadata, screenshots, price, privacy, availability | DONE | description 2,319 / keywords 83 / promotionalText 164 / subtitle `Find the False Strike`; support and marketing URLs live; copyright `2026 Xing Li`; GAMES / GAMES_PUZZLE / GAMES_BOARD; 4+; 8 iPhone + 6 iPad screenshots all COMPLETE; $2.99 price schedule; App Privacy published (Data Not Collected); availability 174 territories, mainland China off |
-| Xcode 27 / iOS 27 archive upload | IN PROGRESS | workflow `followdeck-ios/.github/workflows/misstruckcoin-ios-archive.yml`; run `52457593132` queued on `xcode-27` |
+| Xcode 27 / iOS 27 archive upload | DONE | workflow `followdeck-ios/.github/workflows/misstruckcoin-ios-archive.yml`; run `52460813017` success on `xcode-27` (Xcode 27.2, Godot 4.8); build `00ba38b8-225d-43bc-a545-87ab2a643d67` version 1 VALID, minOs 16.0, usesNonExemptEncryption False; bound to version 1.0 |
 | Review recording and 2.1 notes | DONE | `misstruck-coin-1.0-review-recording.mp4` (720x1280, 87.55 s, 3,291,103 B, md5 `6133c10e51e063021c7aa8c40548dd53`); ASC attachment `a084b5ec-f4f3-4d68-8030-060442c3482c` COMPLETE; notes 1,875 -> 2,968 chars |
-| Review submission | PENDING | App not yet submitted; waiting for build 1 VALID and binding |
+| Review submission | DONE | submission `52834921-9feb-4a05-b487-372049b6931a` state `WAITING_FOR_REVIEW`, submittedDate `2026-12-29T06:06:06.306Z`; version 1.0 `WAITING_FOR_REVIEW` with build 1 |
 | Post-release Windows backup | PENDING | `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\MisstruckCoin` after release |
 
 ## Next actions
 
-1. Wait for archive run `52457593132` to upload build 1; poll `GET /v1/builds?filter[app]=6853474891` until VALID and bind it to version 1.0.
-2. Submit version 1.0 via reviewSubmissions and confirm `WAITING_FOR_REVIEW`.
-3. After `READY_FOR_SALE`, run the Windows local backup to `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\MisstruckCoin` and write the retrospective.
+1. Monitor App Store Connect review status for version 1.0; on rejection read review detail/messages and resolve.
+2. After `READY_FOR_SALE`, run the Windows local backup to `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\MisstruckCoin`.
