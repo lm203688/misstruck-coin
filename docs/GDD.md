@@ -165,7 +165,7 @@ This retrospective is written at submission time. Verified facts come from local
 - The 14-fault system is honest: every plate is deterministic, has one odd coin, and the fault is legible without text. A single procedural coin renderer serves campaign, daily assay, die book, solved panel and store art, so there is no asset drift.
 - Rule tests (4,485 checks, 0 fails) and a dedicated UI smoke test (40 checks, 0 fails) covered navigation, flip, lamp, three-strike auto-hint, daily assay, die book, settings and erase before release.
 - Three-resolution capture (360x640, 360x780, 480x640) caught two layout defects that a single-resolution check missed: the chapter motto collided with the plate line, and the erase note overlapped the button. Both were fixed before screenshots were accepted.
-- The store set (8 iPhone 1320x2868 + 6 iPad 2064x2752) and three web pages were generated from the same captures, and all 14frames uploaded to App Store Connect reached `COMPLETE` on the first attempt.
+- The store set (8 iPhone 1320x2868 + 6 iPad 2064x2752) and three web pages were generated from the same captures, and all 14 frames uploaded to App Store Connect reached `COMPLETE` on the first attempt.
 
 ### What hurt
 - The first CI run failed in "Compose App Store frames" because CI captured only the default 360x640 set while the composer required `shots_tall/` and `shots_wide/`. Fix: capture all three resolutions inside CI in explicit order before composing. This class of failure should have been caught by running the workflow locally or by checking artifact inputs first.
