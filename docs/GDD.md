@@ -5,7 +5,7 @@
 **Genre:** Visual odd-one-out / die-search puzzle  
 **Platform:** iPhone and iPad, portrait, offline, premium  
 **Engine:** Godot 4.8 (Compatibility renderer)  
-**Status:** M2 content complete (120 campaign plates + 366 daily assays, UI, tests, screenshots, store frames, web pages); release pipeline pending.
+**Status:** Version 1.0 submitted for App Review on 2026-12-29 (`WAITING_FOR_REVIEW`); 120 campaign plates + 366 daily assays, UI, tests, screenshots, store frames, web pages and review recording complete.
 
 ## 1. Premise
 
@@ -156,3 +156,34 @@ All UI, code comments, metadata and web pages are English only.
 - [ ] Metadata, screenshots, price $2.99, privacy, availability
 - [ ] Xcode 27 / iOS 27 archive upload, review recording, 2.1 notes, submit
 - [ ] Post-release local Windows backup and retrospective
+
+## Retrospective (2026-12-29)
+
+This retrospective is written at submission time. Verified facts come from local runs, GitHub Actions and App Store Connect read-backs; no post-launch user analytics exist yet because the app has not shipped.
+
+### What worked
+- The 14-fault system is honest: every plate is deterministic, has one odd coin, and the fault is legible without text. A single procedural coin renderer serves campaign, daily assay, die book, solved panel and store art, so there is no asset drift.
+- Rule tests (4,485 checks, 0 fails) and a dedicated UI smoke test (40 checks, 0 fails) covered navigation, flip, lamp, three-strike auto-hint, daily assay, die book, settings and erase before release.
+- Three-resolution capture (360x640, 360x780, 480x640) caught two layout defects that a single-resolution check missed: the chapter motto collided with the plate line, and the erase note overlapped the button. Both were fixed before screenshots were accepted.
+- The store set (8 iPhone 1320x2868 + 6 iPad 2064x2752) and three web pages were generated from the same captures, and all 14frames uploaded to App Store Connect reached `COMPLETE` on the first attempt.
+
+### What hurt
+- The first CI run failed in "Compose App Store frames" because CI captured only the default 360x640 set while the composer required `shots_tall/` and `shots_wide/`. Fix: capture all three resolutions inside CI in explicit order before composing. This class of failure should have been caught by running the workflow locally or by checking artifact inputs first.
+- The first `appStoreVersionLocalizations` PATCH included `whatsNew` on a version with no build; App Store Connect returned `409 STATE_ERROR: Attribute 'whatsNew' cannot be edited at this time`, which failed the whole request. A narrow retry saved only `description`; keywords, promotional text, support URL and marketing URL had to be written again in a separate patch. Lesson: patch immutable-until-build fields separately, and always read back every field.
+- The `xcode-27` archive run sat queued for 25 minutes with no job and no runner. A second dispatch obtained a runner in under a minute and finished successfully. The first queued run could not be cancelled through the REST API (409). Next workflow should declare a `concurrency` group so a re-dispatch automatically cancels stale queued runs, and dispatch should be retried if no job appears within about 8 minutes.
+- The recording driver calls the game's own public test hooks (`_on_button`, `_tap_coin`) rather than raw OS pointers. This is the same accepted pattern used for prior books, but it means the recording verifies the shipped scene and rules, not touch hit-testing; a separate UI smoke test still owns pointer-hit coverage.
+- The Die Book ships 14 clearly distinguishable faults, not the 24 listed in the early concept. The 14 are stable and documented everywhere (data, UI, metadata, GDD); the remaining 10 are deferred, not silently dropped. Adding them later would require a legibility study, not just more data.
+
+### Facts to carry forward
+- Submitted version: 1.0, build 1 (`00ba38b8-225d-43bc-a545-87ab2a643d67`, `VALID`, min iOS 16.0, `usesNonExemptEncryption=False`), bound to version `8e58fdbb-291f-4b3e-87d3-89aa25cba5c0`.
+- Submission `52834921-9feb-4a05-b487-372049b6931a` entered `WAITING_FOR_REVIEW` at `2026-12-29T06:06:06.306Z`.
+- App Privacy is published as "Data Not Collected"; availability is 174 territories with mainland China excluded; price is USD 2.99; age rating is 4+.
+- Review recording: 720x1280, 20 fps, H.264, 87.55 s, 3,291,103 bytes, MD5 `6133c10e51e063021c7aa8c40548dd53`, attached as `a084b5ec-f4f3-4d68-8030-060442c3482c` (`COMPLETE`); review notes are 2,968 characters.
+
+### Iteration checklist for the next book (Volume II, 04)
+1. Define one manifest of required metadata fields and assert read-back values after every PATCH; never bundle `whatsNew` with pre-submission fields.
+2. Add CI steps for all screenshot resolutions before the compose step; fail the job if any expected directory has fewer than the required count.
+3. Add a `concurrency` group to the archive workflow; treat no-runner-after-8-minutes as a stale queue and re-dispatch once.
+4. Keep the same acceptance gates for the next book: rule tests >= 1,000 checks and 0 fails; UI smoke covers every button and state transition; three-resolution captures with pointer hit-test `ok=true`; store frames measured for text overflow at production size; all store screenshots `COMPLETE`; Pages root/privacy/support HTTP 200; App Privacy published; availability 174 with CHN off; build `VALID` and bound; review recording `COMPLETE` and notes < 4,000 chars; submission `WAITING_FOR_REVIEW`.
+5. Design each new fault so it is recognisable at the smallest coin size used in a 6x6 London plate; if a 15th+ fault cannot meet that bar, keep it out of the campaign rather than reducing clarity.
+6. On `READY_FOR_SALE`, run the Windows local backup (source, store frames, captures, metadata, pages, release artifacts; exclude `.git`, `.godot`, build caches and all credentials) and update the backup manifest and checksum files.
